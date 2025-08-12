@@ -2,8 +2,9 @@
 import { SITE_TITLE } from '../consts';
 import HeaderLink from './HeaderLink.astro';
 //import Themes from 'astro-themes';
-import icon from "astro-icon";
-import { ThemeSwitch } from "astro-color-scheme";
+//import Icon from "astro-icon";
+//import { ThemeSwitch } from "astro-color-scheme";
+import ThemeIcon from './ThemeIcon.astro';
 ---
 
 
@@ -14,15 +15,7 @@ import { ThemeSwitch } from "astro-color-scheme";
 			<HeaderLink href="/">Home</HeaderLink>
 			<HeaderLink href="/blog">Blog</HeaderLink>
 			<HeaderLink href="/about">About</HeaderLink>
-		</div>
-		<div>
-		<ThemeSwitch strategy="button">
-			<button>
-			<span class="sr-only">Toggle Theme</span>
-			<icon class="dark:hidden" name="heroicons-outline:sun" />
-			<icon class="hidden dark:block" name="heroicons-outline:moon" />
-			</button>
-		</ThemeSwitch>
+			<ThemeIcon />
 		</div>
 		<div class="social-links">
 			<a href="https://m.webtoo.ls/@astro" target="_blank">
