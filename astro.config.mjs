@@ -6,8 +6,11 @@ import { defineConfig } from 'astro/config';
 
 import icon from 'astro-icon';
 
+import vercel from '@astrojs/vercel';
+
 // https://astro.build/config
 export default defineConfig({
-    site: 'https://example.com',
-    integrations: [mdx(), sitemap(), icon()],
+  site: 'https://example.com',
+  integrations: [mdx(), sitemap(), icon()],
+  adapter: vercel(),
 });

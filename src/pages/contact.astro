@@ -8,118 +8,72 @@ import Layout from '../layouts/BlogPost.astro';
 	pubDate={new Date('August 08 2025')}
 >
 
-<form action="#" method="post" id="form">
-  <div class="columns">
-    <fieldset>
-      <label for="name">Name<sup>*</sup></label>
-      <input type="text" id="name" value="" />
-    </fieldset>
-    <fieldset>
-      <label for="surname">Surname</label>
-      <input type="text" id="surname" value="" />
-    </fieldset>
-  </div>
-  <fieldset>
-    <label for="email">Email<sup>*</sup></label>
-    <input type="email" id="email" value="" />
-  </fieldset>
-  <fieldset>
-    <label for="subject">Subject<sup>*</sup></label>
-    <input type="text" id="subject" value="" />
-  </fieldset>
-  <fieldset>
-    <label for="message">Message<sup>*</sup></label>
-    <textarea id="message"></textarea>
-  </fieldset>
-  <fieldset>
-    <label for="tel">Phone number</label>
-    <input type="tel" id="tel" value="" />
-  </fieldset>
-  <button type="submit">Submit</button>
+<form method="POST" action="/api/send-email.json" enctype="application/x-www-form-urlencoded">
+  <input type="email" name="email" id="email" placeholder="Enter Email..." required>
+  <input type="text" name="firstName" id="firstName" placeholder="Enter Your Name..." required>
+  <textarea name="message" id="message" placeholder="Enter Your Message Here..." required />
+  <button type="submit">Send</button>
 </form>
 
+
 <style>
-  /* General form styling */
-  #form {
-    max-width: 600px;
-    margin: 40px auto;
+  form {
+    max-width: 400px;
+    margin: 50px auto;
     padding: 25px;
     background: #ffffff;
     border-radius: 12px;
-    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
-    font-family: "Segoe UI", Tahoma, sans-serif;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    font-family: Arial, sans-serif;
   }
 
-  /* Two-column layout for first row */
-  .columns {
-    display: flex;
-    gap: 20px;
-  }
-  .columns fieldset {
-    flex: 1;
-  }
-
-  /* Fieldset reset */
-  fieldset {
-    border: none;
-    margin-bottom: 18px;
-    padding: 0;
-  }
-
-  /* Labels */
-  label {
-    display: block;
-    font-weight: 600;
-    margin-bottom: 6px;
-    color: #333;
-  }
-  label sup {
-    color: red;
-    font-size: 0.8em;
-  }
-
-  /* Inputs and textarea */
-  input, textarea {
+  input, textarea, button {
     width: 100%;
-    padding: 10px 12px;
-    border: 1px solid #ccc;
+    padding: 12px 15px;
+    margin: 8px 0;
+    border: 1px solid #ddd;
     border-radius: 8px;
-    font-size: 0.95em;
-    background-color: #fafafa;
-    transition: border-color 0.3s, box-shadow 0.3s;
+    font-size: 15px;
+    box-sizing: border-box;
+    transition: border 0.3s, box-shadow 0.3s;
   }
+
   input:focus, textarea:focus {
     border-color: #4a90e2;
-    box-shadow: 0 0 5px rgba(74,144,226,0.3);
+    box-shadow: 0 0 5px rgba(74,144,226,0.4);
     outline: none;
-    background-color: #fff;
   }
 
-  /* Textarea */
   textarea {
     resize: vertical;
-    min-height: 100px;
+    min-height: 120px;
   }
 
-  /* Button styling */
   button {
-    padding: 12px 20px;
-    font-size: 1em;
-    color: #fff;
     background-color: #4a90e2;
+    color: white;
+    font-weight: bold;
     border: none;
-    border-radius: 8px;
     cursor: pointer;
     transition: background-color 0.3s, transform 0.2s;
   }
+
   button:hover {
-    background-color: #3a78c2;
+    background-color: #3b7ac5;
     transform: translateY(-1px);
   }
+
   button:active {
-    transform: translateY(1px);
+    transform: translateY(0);
+  }
+
+  /* Placeholder styling */
+  ::placeholder {
+    color: #999;
+    font-size: 14px;
   }
 </style>
+
 
 
 </Layout>
